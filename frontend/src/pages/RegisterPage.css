@@ -1,0 +1,131 @@
+.register-page {
+  min-height: calc(100vh - 2rem);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.register-card {
+  width: min(760px, 100%);
+  padding: 2rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.register-card h2 {
+  margin: 0;
+  font-size: clamp(2rem, 2.5vw, 2.6rem);
+}
+
+.register-card p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.register-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.register-form label {
+  display: grid;
+  gap: 0.55rem;
+  font-weight: 600;
+}
+
+.register-form input {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-text);
+}
+
+.password-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.username-hint {
+  font-size: 0.95rem;
+  margin-top: 0.35rem;
+}
+
+.username-hint.success {
+  color: var(--color-correct);
+}
+
+.username-hint.warning {
+  color: var(--color-medium);
+}
+
+.strength-meter {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.strength-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+}
+
+.strength-bar.active.weak {
+  background: var(--color-wrong);
+}
+
+.strength-bar.active.fair {
+  background: var(--color-medium);
+}
+
+.strength-bar.active.good {
+  background: var(--color-easy);
+}
+
+.strength-bar.active.strong {
+  background: var(--color-correct);
+}
+
+.strength-label {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  min-width: 84px;
+}
+
+.role-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.role-toggle button {
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-text);
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.role-toggle button.active {
+  background: rgba(79, 70, 229, 0.18);
+  border-color: rgba(79, 70, 229, 0.45);
+  color: #fff;
+}
+
+.primary-button {
+  justify-self: start;
+}
+
+@media (max-width: 730px) {
+  .password-row {
+    grid-template-columns: 1fr;
+  }
+  .role-toggle {
+    grid-template-columns: 1fr;
+  }
+}

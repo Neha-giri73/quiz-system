@@ -1,0 +1,210 @@
+.admin-dashboard {
+  min-height: 100vh;
+  padding: 2.5rem 1.5rem 3rem;
+  background: linear-gradient(180deg, #020617 0%, #07172b 100%);
+  color: var(--color-text);
+}
+
+.admin-shell {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 2rem;
+  border-radius: 2rem;
+  background: rgba(7, 18, 39, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.admin-header h1 {
+  margin: 0.4rem 0 0;
+  font-size: clamp(2rem, 2.4vw, 2.8rem);
+}
+
+.admin-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.section-label {
+  margin: 0;
+  color: rgba(226, 232, 240, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.82rem;
+}
+
+.section-copy {
+  margin: 0.75rem 0 0;
+  color: rgba(226, 232, 240, 0.78);
+  max-width: 620px;
+}
+
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.stat-card {
+  padding: 1.4rem;
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.stat-card span {
+  display: block;
+  color: rgba(226, 232, 240, 0.75);
+  margin-bottom: 0.6rem;
+}
+
+.stat-card strong {
+  font-size: 2rem;
+  color: #fff;
+}
+
+.charts-row {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1rem;
+}
+
+.chart-card {
+  padding: 1.35rem;
+  border-radius: 1.75rem;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  display: grid;
+  gap: 1rem;
+}
+
+.chart-card-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.chart-card-header p {
+  margin: 0.4rem 0 0;
+  color: rgba(226, 232, 240, 0.72);
+}
+
+.chart-frame {
+  min-height: 330px;
+}
+
+.signup-section {
+  display: grid;
+  gap: 1rem;
+}
+
+.section-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.signup-table-wrapper {
+  overflow-x: auto;
+}
+
+.signup-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.signup-table th,
+.signup-table td {
+  padding: 1rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.signup-table th {
+  color: rgba(226, 232, 240, 0.72);
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+}
+
+.signup-table td {
+  color: rgba(226, 232, 240, 0.9);
+}
+
+.status-pill {
+  display: inline-flex;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.status-pill.active {
+  background: rgba(52, 211, 153, 0.16);
+  color: #a7f3d0;
+}
+
+.status-pill.inactive {
+  background: rgba(248, 113, 113, 0.14);
+  color: #fecaca;
+}
+
+.ghost-button,
+.primary-button,
+.danger-button {
+  border-radius: 999px;
+  padding: 0.9rem 1.5rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+
+.ghost-button {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  color: #fff;
+}
+
+.danger-button {
+  background: rgba(248, 113, 113, 0.18);
+  color: #fecaca;
+}
+
+.empty-state {
+  padding: 1.5rem;
+  text-align: center;
+  color: rgba(226, 232, 240, 0.85);
+}
+
+@media (max-width: 1024px) {
+  .charts-row {
+    grid-template-columns: 1fr;
+  }
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .admin-header-actions {
+    justify-content: stretch;
+  }
+}

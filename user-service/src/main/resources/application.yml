@@ -1,0 +1,23 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/quizdb
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+jwt:
+  secret: ${JWT_SECRET:AiQuizAppSecretKey2024VeryLongStringForHMACSHA256}
+  expiration: 86400000
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

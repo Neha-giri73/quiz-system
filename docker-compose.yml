@@ -1,0 +1,158 @@
+services:
+
+  # ── PostgreSQL ──────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:15-alpine
+    container_name: quizai-postgres
+    environment:
+      POSTGRES_DB:       quizdb
+      POSTGRES_USER:     postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - quiz_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d quizdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # ── API Gateway (port 8080) ─────────────────────────────────────────────────
+  api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile
+    container_name: quizai-gateway
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  # ── Auth Service (port 8081) ────────────────────────────────────────────────
+  auth-service:
+    build:
+      context: ./auth-service
+      dockerfile: Dockerfile
+    container_name: quizai-auth
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/quizdb
+      DB_USERNAME:           ${DB_USERNAME:-postgres}
+      DB_PASSWORD:           ${DB_PASSWORD}
+      JWT_SECRET:            ${JWT_SECRET}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ── User Service (port 8082) ────────────────────────────────────────────────
+  user-service:
+    build:
+      context: ./user-service
+      dockerfile: Dockerfile
+    container_name: quizai-user
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/quizdb
+      DB_USERNAME:           ${DB_USERNAME:-postgres}
+      DB_PASSWORD:           ${DB_PASSWORD}
+      JWT_SECRET:            ${JWT_SECRET}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ── Quiz Service (port 8083) ────────────────────────────────────────────────
+  quiz-service:
+    build:
+      context: ./quiz-service
+      dockerfile: Dockerfile
+    container_name: quizai-quiz
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/quizdb
+      DB_USERNAME:           ${DB_USERNAME:-postgres}
+      DB_PASSWORD:           ${DB_PASSWORD}
+      JWT_SECRET:            ${JWT_SECRET}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ── Attempt Service (port 8084) ─────────────────────────────────────────────
+  attempt-service:
+    build:
+      context: ./attempt-service
+      dockerfile: Dockerfile
+    container_name: quizai-attempt
+    ports:
+      - "8084:8084"
+    environment:
+      SPRING_DATASOURCE_URL:    jdbc:postgresql://postgres:5432/quizdb
+      DB_USERNAME:              ${DB_USERNAME:-postgres}
+      DB_PASSWORD:              ${DB_PASSWORD}
+      JWT_SECRET:               ${JWT_SECRET}
+      AI_SERVICE_URL:           http://ai-service:8085
+      NOTIFICATION_SERVICE_URL: http://notification-service:8086
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ── AI Service (port 8085) ──────────────────────────────────────────────────
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: quizai-ai
+    ports:
+      - "8085:8085"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/quizdb
+      DB_USERNAME:           ${DB_USERNAME:-postgres}
+      DB_PASSWORD:           ${DB_PASSWORD}
+      JWT_SECRET:            ${JWT_SECRET}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ── Notification Service (port 8086) ────────────────────────────────────────
+  notification-service:
+    build:
+      context: ./notification-service
+      dockerfile: Dockerfile
+    container_name: quizai-notification
+    ports:
+      - "8086:8086"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/quizdb
+      DB_USERNAME:           ${DB_USERNAME:-postgres}
+      DB_PASSWORD:           ${DB_PASSWORD}
+      JWT_SECRET:            ${JWT_SECRET}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ── React / nginx frontend ──────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ""
+    container_name: quizai-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - api-gateway
+    restart: unless-stopped
+
+# ── Named volumes ───────────────────────────────────────────────────────────
+volumes:
+  quiz_postgres_data:

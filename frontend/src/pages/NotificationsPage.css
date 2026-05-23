@@ -1,0 +1,149 @@
+.notifications-page {
+  min-height: 100vh;
+  padding: 2.5rem 1.5rem 3rem;
+  background: linear-gradient(180deg, #020617 0%, #07172b 100%);
+  color: var(--color-text);
+}
+
+.notifications-shell {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: 2rem;
+  border-radius: 2rem;
+  background: rgba(7, 18, 39, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.notifications-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.notifications-header h1 {
+  margin: 0.4rem 0 0;
+  font-size: clamp(2rem, 2.4vw, 2.6rem);
+}
+
+.section-label {
+  margin: 0;
+  color: rgba(226, 232, 240, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.82rem;
+}
+
+.section-copy {
+  margin: 0.75rem 0 0;
+  color: rgba(226, 232, 240, 0.78);
+  max-width: 620px;
+}
+
+.notifications-loading,
+.empty-state {
+  padding: 2.25rem;
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(226, 232, 240, 0.9);
+  text-align: center;
+}
+
+.notification-groups {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.notification-group h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.05rem;
+}
+
+.notification-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.notification-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.2rem 1.2rem 1.2rem 1rem;
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.notification-card:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.notification-card.unread {
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.notification-icon {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 1.4rem;
+}
+
+.notification-body {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.notification-body h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.notification-title-unread {
+  font-weight: 700;
+}
+
+.notification-body p {
+  margin: 0;
+  color: rgba(226, 232, 240, 0.78);
+}
+
+.notification-meta {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: end;
+  align-items: center;
+}
+
+.unread-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  background: #38bdf8;
+}
+
+.notification-meta span {
+  color: rgba(226, 232, 240, 0.7);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 900px) {
+  .notification-card {
+    grid-template-columns: auto 1fr;
+  }
+
+  .notification-meta {
+    justify-items: start;
+  }
+}
