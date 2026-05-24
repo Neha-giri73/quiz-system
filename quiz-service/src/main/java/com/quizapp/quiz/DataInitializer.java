@@ -57,7 +57,7 @@ public class DataInitializer implements CommandLineRunner {
         // Quiz 1 — adaptive, 9 questions (3 EASY / 3 MEDIUM / 3 HARD)
         QuizEntity quiz1 = quizRepository.save(QuizEntity.builder()
                 .title("Java Programming Fundamentals").description("Test your Java knowledge")
-                .subject("Computer Science").topic("Java").difficulty(QuizDifficulty.MIXED)
+                .subject("Computer Science").topic("Java").difficulty(QuizDifficulty.ADAPTIVE)
                 .isAdaptive(true).timeLimit(30).passingScore(60).maxAttempts(3)
                 .shuffleQuestions(true).showResultsImmediately(true).teacher(teacher1)
                 .isPublished(true).build());

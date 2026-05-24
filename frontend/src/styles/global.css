@@ -174,17 +174,3 @@ button:disabled {
     box-shadow: 0 0 0 12px rgba(79, 70, 229, 0.02);
   }
 }
-
-.custom-cursor {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-  background: rgba(79, 70, 229, 0.95);
-  box-shadow: 0 0 18px rgba(79, 70, 229, 0.35);
-  z-index: 9999;
-}

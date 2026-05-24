@@ -23,34 +23,12 @@ import AnalyticsPage from './pages/AnalyticsPage';
 import AdminDashboard from './pages/AdminDashboard';
 import ManageUsersPage from './pages/ManageUsersPage';
 import ManageQuizzesPage from './pages/ManageQuizzesPage';
-import { useEffect, useState } from 'react';
-
-function Cursor() {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-
-  useEffect(() => {
-    const move = (event) => {
-      setPosition({ x: event.clientX, y: event.clientY });
-    };
-    window.addEventListener('mousemove', move);
-    return () => window.removeEventListener('mousemove', move);
-  }, []);
-
-  return (
-    <div
-      className="custom-cursor"
-      style={{ left: `${position.x}px`, top: `${position.y}px` }}
-    />
-  );
-}
-
 function AppContent() {
   const location = useLocation();
   const hideNavbar = location.pathname.includes('/quiz/') && location.pathname.endsWith('/take');
 
   return (
     <div className="app">
-      <Cursor />
       {!hideNavbar && <Navbar />}
       <Routes>
         <Route path="/" element={<Navigate to="/login" replace />} />
