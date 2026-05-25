@@ -1,6 +1,6 @@
-.performance-page {
+﻿.performance-page {
   min-height: 100vh;
-  padding: 2.5rem 1.5rem 3rem;
+  padding: 4.5rem 1.5rem 3rem;
   background: linear-gradient(180deg, #020617 0%, #07172b 100%);
   color: var(--color-text);
 }
@@ -198,9 +198,11 @@
 }
 
 .doughnut-frame {
-  min-height: 320px;
-  display: grid;
-  place-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 260px;
+  margin: 0 auto;
 }
 
 .performance-loading {
@@ -222,3 +224,5 @@
     padding: 1.5rem;
   }
 }
+
+

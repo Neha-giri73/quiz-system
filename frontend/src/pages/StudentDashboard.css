@@ -1,7 +1,7 @@
-.student-dashboard {
+﻿.student-dashboard {
   display: grid;
   gap: 1.75rem;
-  padding: 6rem 1.25rem 2.5rem;
+  padding: 4.5rem 1.25rem 2.5rem;
 }
 
 .dashboard-hero {
@@ -234,3 +234,5 @@
     display: none;
   }
 }
+
+

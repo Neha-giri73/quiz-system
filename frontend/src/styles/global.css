@@ -5,6 +5,10 @@
   box-sizing: border-box;
 }
 
+html {
+  font-size: 87.5%;
+}
+
 html,
 body,
 #root {
@@ -44,7 +48,7 @@ button {
   background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
   color: #fff;
   border-radius: var(--radius-base);
-  padding: 0.85rem 1.15rem;
+  padding: 0.6rem 1rem;
   transition: transform var(--transition-fast), opacity var(--transition-fast), box-shadow var(--transition-fast);
   box-shadow: var(--shadow-soft);
 }

@@ -25,6 +25,7 @@ export default function Navbar() {
   const navigate = useNavigate();
   const [unreadCount, setUnreadCount] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
   const role = getRole();
   const username = getUsername();
   const initials = useMemo(() => {
@@ -69,7 +70,7 @@ export default function Navbar() {
   const links = linkSets[role] || linkSets.STUDENT;
 
   return (
-    <header className="app-navbar glass-card">
+    <header className="app-navbar">
       <div className="navbar-left">
         <Link to={role === 'ADMIN' ? '/admin' : role === 'TEACHER' ? '/teacher/dashboard' : '/dashboard'} className="navbar-logo">
           <span className="logo-icon">🧠</span> QuizAI
@@ -81,7 +82,7 @@ export default function Navbar() {
             {link.label}
           </NavLink>
         ))}
-        <button className="nav-close" type="button" onClick={() => setMenuOpen(false)}>
+        <button className="nav-close" type="button" onClick={() => { setMenuOpen(false); setDropdownOpen(false); }}>
           Close
         </button>
       </nav>
@@ -91,12 +92,12 @@ export default function Navbar() {
           {unreadCount > 0 && <span className="notification-badge">{unreadCount}</span>}
         </button>
         <div className="avatar-menu">
-          <button className="avatar-button" type="button" onClick={() => setMenuOpen((open) => !open)}>
+          <button className="avatar-button" type="button" onClick={() => setDropdownOpen((o) => !o)}>
             {initials}
           </button>
-          {menuOpen && (
+          {dropdownOpen && (
             <div className="avatar-dropdown">
-              <Link to="/profile" className="dropdown-link" onClick={() => setMenuOpen(false)}>
+              <Link to="/profile" className="dropdown-link" onClick={() => setDropdownOpen(false)}>
                 Profile
               </Link>
               <button className="dropdown-link" type="button" onClick={handleSignOut}>

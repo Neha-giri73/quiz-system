@@ -1,6 +1,6 @@
-.result-page {
+﻿.result-page {
   min-height: 100vh;
-  padding: 2.5rem 1.5rem 3rem;
+  padding: 4.5rem 1.5rem 3rem;
   background: radial-gradient(circle at top, rgba(96, 165, 250, 0.12), transparent 30%),
     linear-gradient(180deg, #020617 0%, #07172b 100%);
   color: var(--color-text);
@@ -318,3 +318,5 @@
     height: 148px;
   }
 }
+
+

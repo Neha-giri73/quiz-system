@@ -188,8 +188,8 @@ export default function PerformancePage() {
 
               <article className="chart-card">
                 <h2>Difficulty distribution</h2>
-                <div className="chart-frame doughnut-frame">
-                  <Doughnut data={doughnutData} options={{ plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1' } } } }} />
+                <div className="doughnut-frame">
+                  <Doughnut data={doughnutData} options={{ responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1' } } } }} />
                 </div>
               </article>
             </section>

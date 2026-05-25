@@ -16,4 +16,8 @@ public class QuizAttemptEntity {
     @JoinColumn(name = "student_id")
     private UserEntity student;
     private double score;
+    private int correctAnswers;
+    private int totalQuestions;
+    @Enumerated(EnumType.STRING)
+    private DifficultyLevel currentDifficulty;
 }

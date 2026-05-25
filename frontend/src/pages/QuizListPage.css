@@ -1,7 +1,7 @@
 .quiz-list-page {
   display: grid;
   gap: 1.5rem;
-  padding: 6rem 1.25rem 2.5rem;
+  padding: 4.5rem 1.25rem 2rem;
 }
 
 .quiz-header .section-label {
@@ -13,7 +13,7 @@
 
 .quiz-header h1 {
   margin: 0.5rem 0 0;
-  font-size: clamp(2.4rem, 3vw, 3rem);
+  font-size: clamp(1.6rem, 2.2vw, 2rem);
 }
 
 .quiz-toolbar {
@@ -34,7 +34,7 @@
 .filter-group select,
 .sort-group select {
   width: 100%;
-  padding: 0.95rem 1rem;
+  padding: 0.55rem 0.8rem;
   border-radius: var(--radius-sm);
   border: 1px solid rgba(148, 163, 184, 0.14);
   background: rgba(255, 255, 255, 0.05);
@@ -55,8 +55,8 @@
 
 .quiz-card {
   display: grid;
-  gap: 1rem;
-  padding: 1.5rem;
+  gap: 0.75rem;
+  padding: 1rem;
 }
 
 .quiz-card__header {
@@ -120,9 +120,10 @@
 }
 
 .quiz-action {
-  padding: 0.85rem 1rem;
+  padding: 0.5rem 0.9rem;
   border-radius: var(--radius-pill);
   font-weight: 700;
+  font-size: 0.85rem;
   text-decoration: none;
 }
 
