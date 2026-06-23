@@ -43,7 +43,6 @@ public class QuestionService {
             throw new RuntimeException("FORBIDDEN: Not your question");
         }
         validateOptions(req);
-        answerOptionRepository.deleteAll(q.getOptions());
         q.getOptions().clear();
         q.setQuestionText(req.getQuestionText());
         q.setQuestionType(req.getQuestionType());
@@ -52,8 +51,7 @@ public class QuestionService {
         q.setExplanation(req.getExplanation());
         q.setImageUrl(req.getImageUrl());
         q.setOrderIndex(req.getOrderIndex());
-        List<AnswerOptionEntity> opts = buildOptions(req, q);
-        q.setOptions(opts);
+        q.getOptions().addAll(buildOptions(req, q));
         return toResponse(questionRepository.save(q), true);
     }
 
@@ -109,7 +107,7 @@ public class QuestionService {
                 .orderIndex(req.getOrderIndex())
                 .quiz(quiz)
                 .build();
-        q.setOptions(buildOptions(req, q));
+        q.getOptions().addAll(buildOptions(req, q));
         return q;
     }
 

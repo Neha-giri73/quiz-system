@@ -74,8 +74,8 @@ public class QuizService {
     @Transactional
     public QuizResponse publishQuiz(Long quizId, Long teacherId) {
         QuizEntity quiz = getOwnedQuiz(quizId, teacherId);
-        if (quiz.getQuestions() == null || quiz.getQuestions().size() < 3) {
-            throw new RuntimeException("BAD_REQUEST: Quiz must have at least 3 questions before publishing");
+        if (quiz.getQuestions() == null || quiz.getQuestions().isEmpty()) {
+            throw new RuntimeException("BAD_REQUEST: Quiz must have at least 1 question before publishing");
         }
         quiz.setPublished(true);
         return toResponse(quizRepository.save(quiz));

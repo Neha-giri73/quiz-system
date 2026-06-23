@@ -214,7 +214,7 @@ export default function ManageQuestionsPage() {
             <p className="page-copy">Add and organize questions for your quiz.</p>
           </div>
           <div className="top-actions">
-            {questions.length >= 3 && (
+            {questions.length >= 1 && (
               <button type="button" className="primary-button" onClick={handlePublishQuiz}>
                 Publish Quiz
               </button>

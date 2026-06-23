@@ -50,11 +50,13 @@ public class AttemptService {
             return buildAttemptResponse(attempt, nextQ);
         }
 
-        // Count only finished attempts against the limit
-        long finishedCount = attemptRepository.countByStudentIdAndQuizIdAndStatusNot(
-                studentId, quizId, QuizAttemptStatus.IN_PROGRESS);
-        if (finishedCount >= quiz.getMaxAttempts())
-            throw new RuntimeException("BAD_REQUEST: Maximum attempts reached");
+        // Count only finished attempts against the limit (0 = unlimited)
+        if (quiz.getMaxAttempts() > 0) {
+            long finishedCount = attemptRepository.countByStudentIdAndQuizIdAndStatusNot(
+                    studentId, quizId, QuizAttemptStatus.IN_PROGRESS);
+            if (finishedCount >= quiz.getMaxAttempts())
+                throw new RuntimeException("BAD_REQUEST: Maximum attempts reached");
+        }
 
         UserEntity student = userRepository.getReferenceById(studentId);
         DifficultyLevel initialDiff = DifficultyLevel.EASY;
@@ -153,12 +155,15 @@ public class AttemptService {
         attemptRepository.save(attempt);
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public ResultResponse getResult(Long attemptId, Long studentId) {
         QuizAttemptEntity attempt = attemptRepository.findByIdAndStudentId(attemptId, studentId)
                 .orElseThrow(() -> new RuntimeException("NOT_FOUND: Result not found"));
-        if (attempt.getStatus() != QuizAttemptStatus.COMPLETED)
+        if (attempt.getStatus() == QuizAttemptStatus.IN_PROGRESS) {
+            completeAttempt(attempt);
+        } else if (attempt.getStatus() != QuizAttemptStatus.COMPLETED) {
             throw new RuntimeException("BAD_REQUEST: Attempt not yet completed");
+        }
 
         List<AttemptAnswerEntity> answers = answerRepository.findByAttemptId(attemptId);
         List<ResultResponse.AnswerBreakdown> breakdown = answers.stream().map(a -> {

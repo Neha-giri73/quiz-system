@@ -1,5 +1,6 @@
 package com.quizapp.quiz.dto.request;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.quizapp.quiz.entity.DifficultyLevel;
 import com.quizapp.quiz.entity.QuestionType;
 import jakarta.validation.constraints.NotBlank;
@@ -23,7 +24,7 @@ public class QuestionRequest {
     @Data
     public static class OptionRequest {
         @NotBlank private String optionText;
-        private boolean isCorrect;
+        @JsonProperty("isCorrect") private boolean isCorrect;
         private int orderIndex;
     }
 }

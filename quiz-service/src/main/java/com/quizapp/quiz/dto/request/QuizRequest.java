@@ -1,5 +1,6 @@
 package com.quizapp.quiz.dto.request;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.quizapp.quiz.entity.QuizDifficulty;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -14,12 +15,12 @@ public class QuizRequest {
     @NotBlank private String subject;
     private String topic;
     @NotNull private QuizDifficulty difficulty;
-    private boolean isAdaptive;
+    @JsonProperty("isAdaptive") private boolean isAdaptive;
     private int timeLimit = 30;
     private int passingScore = 60;
     private int maxAttempts = 1;
-    private boolean shuffleQuestions;
-    private boolean showResultsImmediately = true;
+    @JsonProperty("shuffleQuestions") private boolean shuffleQuestions;
+    @JsonProperty("showResultsImmediately") private boolean showResultsImmediately = true;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
 }

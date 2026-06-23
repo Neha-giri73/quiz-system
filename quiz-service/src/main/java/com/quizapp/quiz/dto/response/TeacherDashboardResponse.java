@@ -1,5 +1,6 @@
 package com.quizapp.quiz.dto.response;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -22,6 +23,6 @@ public class TeacherDashboardResponse {
         private String subject;
         private long attemptCount;
         private double avgScore;
-        private boolean isPublished;
+        @JsonProperty("isPublished") private boolean isPublished;
     }
 }

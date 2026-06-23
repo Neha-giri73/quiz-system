@@ -19,9 +19,16 @@ export default function ResultPage() {
   const [loading, setLoading] = useState(true);
   const [windowSize, setWindowSize] = useState({ width: 0, height: 0 });
 
-  const passed = result?.passed;
+  const passed = result?.isPassed;
   const score = result?.score != null ? Math.round(result.score) : 0;
-  const grade = result?.grade || 'N/A';
+  const totalCorrect = result?.correctAnswers ?? null;
+  const totalWrong = (result?.totalQuestions != null && result?.correctAnswers != null)
+    ? result.totalQuestions - result.correctAnswers
+    : null;
+  const totalSkipped = result?.breakdown
+    ? result.breakdown.filter((item) => !item.selectedOption || item.selectedOption === 'No answer').length
+    : null;
+  const grade = score >= 90 ? 'A' : score >= 80 ? 'B' : score >= 70 ? 'C' : score >= 60 ? 'D' : score > 0 ? 'F' : 'N/A';
 
   useEffect(() => {
     const fetchResult = async () => {
@@ -86,23 +93,19 @@ export default function ResultPage() {
             <section className="result-stats-row">
               <div className="stat-card">
                 <span className="stat-title">Correct</span>
-                <strong>{result?.totalCorrect ?? '-'}</strong>
-                <span className="stat-icon success">✓</span>
+                <strong>{totalCorrect ?? '-'}</strong>
               </div>
               <div className="stat-card">
                 <span className="stat-title">Wrong</span>
-                <strong>{result?.totalWrong ?? '-'}</strong>
-                <span className="stat-icon danger">✗</span>
+                <strong>{totalWrong ?? '-'}</strong>
               </div>
               <div className="stat-card">
                 <span className="stat-title">Skipped</span>
-                <strong>{result?.totalSkipped ?? '-'}</strong>
-                <span className="stat-icon muted">–</span>
+                <strong>{totalSkipped ?? '-'}</strong>
               </div>
               <div className="stat-card">
                 <span className="stat-title">Time Taken</span>
-                <strong>{result?.timeTakenFormatted || formatDuration(result?.timeSpentSeconds)}</strong>
-                <span className="stat-icon time">⏱</span>
+                <strong>{formatDuration(result?.timeTakenSeconds)}</strong>
               </div>
             </section>
 
@@ -142,11 +145,11 @@ export default function ResultPage() {
                       <div className="breakdown-meta">
                         <div>
                           <p><strong>Your answer</strong></p>
-                          <p>{item.yourAnswer || 'No answer'}</p>
+                          <p>{item.selectedOption || 'No answer'}</p>
                         </div>
                         <div>
                           <p><strong>Correct answer</strong></p>
-                          <p>{item.correctAnswer || '-'}</p>
+                          <p>{item.correctOption || '-'}</p>
                         </div>
                       </div>
                       {!item.isCorrect && (

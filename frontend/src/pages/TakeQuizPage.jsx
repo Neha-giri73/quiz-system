@@ -143,7 +143,7 @@ export default function TakeQuizPage() {
     try {
       const response = await submitAnswerApi(attemptId, {
         questionId: currentQuestion.id,
-        selectedOptionId: selectedOption || currentQuestion.options?.[0]?.id,
+        selectedOptionId: selectedOption || null,
         timeTakenSeconds: QUESTION_TIMER_SECONDS - timeLeft,
       });
       const data = response?.data?.data;
@@ -174,10 +174,20 @@ export default function TakeQuizPage() {
     }
   };
 
-  const handleAutoSubmit = () => {
-    if (!currentQuestion || isComplete || isSubmitting) return;
-    if (selectedOption) { handleSubmit(true); return; }
-    toast.warning('Time expired. Moving to results.');
+  const handleAutoSubmit = async () => {
+    if (isComplete || isSubmitting) return;
+    clearInterval(overallTimer.current);
+    clearInterval(questionTimer.current);
+    if (currentQuestion && attemptId) {
+      try {
+        await submitAnswerApi(attemptId, {
+          questionId: currentQuestion.id,
+          selectedOptionId: selectedOption || null,
+          timeTakenSeconds: QUESTION_TIMER_SECONDS - timeLeft,
+        });
+      } catch (_) { /* ignore — backend will force-complete on getResult */ }
+    }
+    toast.warning('Time expired. Viewing your results...');
     if (attemptId) navigate(`/quiz/${quizId}/result/${attemptId}`);
   };
 
